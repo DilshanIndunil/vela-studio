@@ -1,0 +1,526 @@
+@import "tailwindcss";
+
+:root {
+  --paper: #f8f3ef;
+  --paper-soft: #fbf8f4;
+  --sand: #efe5dc;
+  --line: #e6dad2;
+  --ink: #331f1f;
+  --muted: #6e5c57;
+  --white: #ffffff;
+  --font-display: var(--font-faculty), Georgia, serif;
+  --font-sans: var(--font-jost), system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: var(--paper);
+    color: var(--ink);
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background-color: var(--ink);
+    color: var(--paper);
+  }
+}
+
+@layer components {
+  .skip-link {
+    position: fixed;
+    top: -100px;
+    left: 16px;
+    z-index: 100;
+    background: var(--ink);
+    color: var(--white);
+    padding: 10px 16px;
+    font-size: 13px;
+    transition: top 0.2s ease;
+  }
+  .skip-link:focus {
+    top: 16px;
+  }
+
+  .font-display {
+    font-family: var(--font-display);
+  }
+
+  .container-studio {
+    width: 100%;
+    max-width: 1200px;
+    margin-inline: auto;
+    padding-inline: 20px;
+  }
+
+  @media (min-width: 768px) {
+    .container-studio {
+      padding-inline: 32px;
+    }
+  }
+
+  @media (min-width: 1200px) {
+    .container-studio {
+      padding-inline: 48px;
+    }
+  }
+
+  /* Salonpro Service Photo Card Gradient & Extra Details Hover (exact 350ms cubic-bezier(0.44, 0, 0.56, 1)) */
+  .service-photo-overlay {
+    background: linear-gradient(
+      180deg,
+      rgba(51, 31, 31, 0) 45%,
+      rgba(51, 31, 31, 0.7) 100%
+    );
+    transition: background 0.35s cubic-bezier(0.44, 0, 0.56, 1);
+  }
+  .group:hover .service-photo-overlay,
+  .service-card-touch-open .service-photo-overlay {
+    background: linear-gradient(
+      180deg,
+      rgba(51, 31, 31, 0.1) 0%,
+      rgba(51, 31, 31, 0.9) 100%
+    );
+  }
+
+  .service-extra-details {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    transition:
+      grid-template-rows 0.35s cubic-bezier(0.44, 0, 0.56, 1),
+      opacity 0.35s cubic-bezier(0.44, 0, 0.56, 1);
+  }
+  .group:hover .service-extra-details,
+  .service-card-touch-open .service-extra-details {
+    grid-template-rows: 1fr;
+    opacity: 1;
+  }
+
+  /* Exact Salonpro Drag Hint Mirroring Arrows (Ga: 2s linear, Ka: -12px, qa: +12px) */
+  @keyframes vela-nudge-left {
+    0% {
+      transform: translateX(0px);
+    }
+    100% {
+      transform: translateX(-12px);
+    }
+  }
+  @keyframes vela-nudge-right {
+    0% {
+      transform: translateX(0px);
+    }
+    100% {
+      transform: translateX(12px);
+    }
+  }
+  .drag-hint-left {
+    animation: vela-nudge-left 2s linear infinite alternate;
+  }
+  .drag-hint-right {
+    animation: vela-nudge-right 2s linear infinite alternate;
+  }
+
+  /* Verbatim Salonpro Fixed Navigation Shell (Announcement + Bar hide together y: -130, opacity: 0, 400ms) */
+  .studio-nav-shell {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 50;
+    transform: translateY(0px);
+    opacity: 1;
+    transition:
+      transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: transform, opacity;
+  }
+
+  html[data-nav-hidden="true"] .studio-nav-shell {
+    transform: translateY(-130px);
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .studio-nav-bar {
+    border-bottom: 1px solid transparent;
+    background-color: transparent;
+    transition:
+      background-color 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  html[data-nav="hero"] .studio-nav-bar {
+    background-color: rgba(51, 31, 31, 0);
+    border-bottom-color: rgba(230, 218, 210, 0);
+  }
+
+  html[data-nav="solid"] .studio-nav-bar,
+  html[data-nav="top"] .studio-nav-bar {
+    background-color: var(--paper);
+    border-bottom-color: var(--line);
+  }
+
+  .studio-nav-ink {
+    transition: color 0.3s ease, opacity 0.2s ease;
+  }
+  html[data-nav="hero"] .studio-nav-ink {
+    color: var(--paper);
+  }
+  html[data-nav="solid"] .studio-nav-ink,
+  html[data-nav="top"] .studio-nav-ink {
+    color: var(--ink);
+  }
+
+  .studio-nav-link {
+    transition: color 0.2s cubic-bezier(0.44, 0, 0.56, 1);
+  }
+  html[data-nav="hero"] .studio-nav-link {
+    color: var(--paper);
+  }
+  html[data-nav="hero"] .studio-nav-link:hover {
+    color: var(--line);
+  }
+  html[data-nav="solid"] .studio-nav-link,
+  html[data-nav="top"] .studio-nav-link {
+    color: var(--ink);
+  }
+  html[data-nav="solid"] .studio-nav-link:hover,
+  html[data-nav="top"] .studio-nav-link:hover {
+    color: var(--muted);
+  }
+
+  .salon-footer-link {
+    color: var(--paper);
+    transition: color 0.2s cubic-bezier(0.44, 0, 0.56, 1);
+  }
+  .salon-footer-link:hover {
+    color: var(--line);
+  }
+
+  .studio-nav-cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 56px;
+    padding: 16px 32px;
+    font-size: 14px;
+    font-weight: 400;
+    letter-spacing: 0.02em;
+    border-radius: 0px;
+    border: 1px solid transparent;
+    transition:
+      background-color 0.2s cubic-bezier(0.44, 0, 0.56, 1),
+      color 0.2s cubic-bezier(0.44, 0, 0.56, 1),
+      border-color 0.2s cubic-bezier(0.44, 0, 0.56, 1),
+      opacity 0.15s ease;
+  }
+  .studio-nav-cta:active {
+    opacity: 0.85;
+  }
+
+  html[data-nav="hero"] .studio-nav-cta {
+    background-color: var(--paper);
+    border-color: var(--paper);
+    color: var(--ink);
+  }
+  html[data-nav="hero"] .studio-nav-cta:hover {
+    background-color: var(--line);
+    border-color: var(--line);
+  }
+
+  html[data-nav="solid"] .studio-nav-cta,
+  html[data-nav="top"] .studio-nav-cta {
+    background-color: var(--ink);
+    border-color: var(--ink);
+    color: var(--paper);
+  }
+  html[data-nav="solid"] .studio-nav-cta:hover,
+  html[data-nav="top"] .studio-nav-cta:hover {
+    background-color: var(--muted);
+    border-color: var(--muted);
+  }
+
+  /* Sharp-cornered Studio Buttons matching Salonpro (.mjs 200ms cubic-bezier(0.44, 0, 0.56, 1) + pressed 0.85) */
+  .btn-primary-dark {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: 56px;
+    padding: 16px 32px;
+    background-color: var(--ink);
+    color: var(--paper);
+    font-size: 14px;
+    font-weight: 400;
+    letter-spacing: 0.02em;
+    border-radius: 0px;
+    border: 1px solid var(--ink);
+    cursor: pointer;
+    transition:
+      background-color 0.2s cubic-bezier(0.44, 0, 0.56, 1),
+      color 0.2s cubic-bezier(0.44, 0, 0.56, 1),
+      border-color 0.2s cubic-bezier(0.44, 0, 0.56, 1),
+      opacity 0.15s ease;
+  }
+  .btn-primary-dark:hover {
+    background-color: var(--muted);
+    border-color: var(--muted);
+  }
+  .btn-primary-dark:active {
+    opacity: 0.85;
+  }
+
+  .btn-primary-light {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: 56px;
+    padding: 16px 32px;
+    background-color: var(--paper);
+    color: var(--ink);
+    font-size: 14px;
+    font-weight: 400;
+    letter-spacing: 0.02em;
+    border-radius: 0px;
+    border: 1px solid var(--paper);
+    cursor: pointer;
+    transition:
+      background-color 0.2s cubic-bezier(0.44, 0, 0.56, 1),
+      color 0.2s cubic-bezier(0.44, 0, 0.56, 1),
+      border-color 0.2s cubic-bezier(0.44, 0, 0.56, 1),
+      opacity 0.15s ease;
+  }
+  .btn-primary-light:hover {
+    background-color: var(--line);
+    color: var(--ink);
+    border-color: var(--line);
+  }
+  .btn-primary-light:active {
+    opacity: 0.85;
+  }
+
+  .btn-outline-light {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: 56px;
+    padding: 16px 32px;
+    background-color: transparent;
+    color: var(--paper);
+    font-size: 14px;
+    font-weight: 400;
+    letter-spacing: 0.02em;
+    border-radius: 0px;
+    border: 1px solid var(--paper);
+    cursor: pointer;
+    transition:
+      background-color 0.2s cubic-bezier(0.44, 0, 0.56, 1),
+      color 0.2s cubic-bezier(0.44, 0, 0.56, 1),
+      border-color 0.2s cubic-bezier(0.44, 0, 0.56, 1),
+      opacity 0.15s ease;
+  }
+  .btn-outline-light:hover {
+    background-color: var(--paper);
+    color: var(--ink);
+    border-color: var(--paper);
+  }
+  .btn-outline-light:active {
+    opacity: 0.85;
+  }
+
+  .btn-outline-dark {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: 56px;
+    padding: 16px 32px;
+    background-color: transparent;
+    color: var(--ink);
+    font-size: 14px;
+    font-weight: 400;
+    letter-spacing: 0.02em;
+    border-radius: 0px;
+    border: 1px solid var(--ink);
+    cursor: pointer;
+    transition:
+      background-color 0.2s cubic-bezier(0.44, 0, 0.56, 1),
+      color 0.2s cubic-bezier(0.44, 0, 0.56, 1),
+      border-color 0.2s cubic-bezier(0.44, 0, 0.56, 1),
+      opacity 0.15s ease;
+  }
+  .btn-outline-dark:hover {
+    background-color: var(--ink);
+    color: var(--paper);
+    border-color: var(--ink);
+  }
+  .btn-outline-dark:active {
+    opacity: 0.85;
+  }
+
+  /* Accordion Grid Collapse (Pricing 400ms, FAQ 300ms spring-like ease) */
+  .accordion-panel {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      grid-template-rows 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+      visibility 0s linear 0.4s;
+  }
+  .accordion-panel[data-open="true"] {
+    grid-template-rows: 1fr;
+    opacity: 1;
+    visibility: visible;
+    transition:
+      grid-template-rows 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+      visibility 0s linear 0s;
+  }
+
+  .accordion-panel-fast {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      grid-template-rows 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+      visibility 0s linear 0.3s;
+  }
+  .accordion-panel-fast[data-open="true"] {
+    grid-template-rows: 1fr;
+    opacity: 1;
+    visibility: visible;
+    transition:
+      grid-template-rows 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+      visibility 0s linear 0s;
+  }
+
+  .accordion-inner {
+    overflow: hidden;
+  }
+
+  /* Verbatim Salonpro Character Blur-Reveal (Ia/La: blur 10px, y 10px, 400ms, 50ms/char) */
+  .char-blur-token {
+    display: inline-block;
+    opacity: 0.001;
+    filter: blur(10px);
+    transform: translateY(10px);
+    transition:
+      opacity 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+      filter 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: opacity, filter, transform;
+  }
+  .char-blur-token.is-visible {
+    opacity: 1;
+    filter: blur(0px);
+    transform: translateY(0px);
+  }
+
+  /* Verbatim Salonpro Scroll Reveal 1: Y/Z (y: +24px -> 0, 700ms cubic-bezier(0.44, 0, 0.56, 1)) */
+  .reveal-up {
+    opacity: 0;
+    transform: translateY(24px);
+    transition:
+      opacity 0.7s cubic-bezier(0.44, 0, 0.56, 1),
+      transform 0.7s cubic-bezier(0.44, 0, 0.56, 1);
+  }
+  .reveal-up.is-visible {
+    opacity: 1;
+    transform: translateY(0px);
+  }
+
+  /* Verbatim Salonpro Scroll Reveal 2: Ja/Ya (Founder & Results photos: scale 0.9, y -16px, 400ms) */
+  .reveal-scale-drop {
+    opacity: 0;
+    transform: translateY(-16px) scale(0.9);
+    transition:
+      opacity 0.4s cubic-bezier(0.44, 0, 0.56, 1),
+      transform 0.4s cubic-bezier(0.44, 0, 0.56, 1);
+    will-change: opacity, transform;
+  }
+  .reveal-scale-drop.is-visible {
+    opacity: 1;
+    transform: translateY(0px) scale(1);
+  }
+
+  /* Verbatim Salonpro Scroll Reveal 3: fr/Nr/Ci (Service & Team Cards: scale 0.8, y -16px, 400ms linear) */
+  .reveal-card-drop {
+    opacity: 0;
+    transform: translateY(-16px) scale(0.8);
+    transition:
+      opacity 0.4s linear,
+      transform 0.4s linear;
+    will-change: opacity, transform;
+  }
+  .reveal-card-drop.is-visible {
+    opacity: 1;
+    transform: translateY(0px) scale(1);
+  }
+
+  /* Verbatim Salonpro Scroll Reveal 4: _i/vi (Pricing + square toggle: scale 0.5 -> 1, 400ms spring) */
+  .reveal-pop {
+    opacity: 0;
+    transform: scale(0.5);
+    transition:
+      opacity 0.4s cubic-bezier(0.34, 1.56, 0.64, 1),
+      transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    will-change: opacity, transform;
+  }
+  .reveal-pop.is-visible {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  .reveal-up.is-visible:hover,
+  .reveal-up.is-visible > *:hover,
+  .reveal-scale-drop.is-visible:hover,
+  .reveal-card-drop.is-visible:hover,
+  .reveal-pop.is-visible:hover {
+    transition-delay: 0s !important;
+  }
+
+  .work-strip-scroll {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  .work-strip-scroll::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .drag-hint-left,
+  .drag-hint-right {
+    animation: none;
+  }
+  .reveal-up,
+  .reveal-scale-drop,
+  .reveal-card-drop,
+  .reveal-pop,
+  .char-blur-token {
+    opacity: 1 !important;
+    filter: none !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
